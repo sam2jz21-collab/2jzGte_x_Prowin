@@ -9,8 +9,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Clone Repository Directly
+        run: |
+          rm -rf repo_src
+          git clone --depth 1 https://github.com/sam2jz21-collab/2jzGte_x_Prowin.git repo_src
+          cp -r repo_src/. .
 
       - name: Extract Archive
         run: unzip -o 2jzGte_x_Prowin.zip
@@ -45,4 +48,3 @@ jobs:
         with:
           name: 2jzGte_x_Prowin-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-
