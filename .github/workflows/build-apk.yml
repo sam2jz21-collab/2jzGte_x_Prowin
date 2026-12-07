@@ -13,10 +13,14 @@ jobs:
         run: |
           rm -rf repo_src
           git clone --depth 1 https://github.com/sam2jz21-collab/2jzGte_x_Prowin.git repo_src
-          cp -r repo_src/. .
+          cp -rn repo_src/. . || true
 
       - name: Extract Archive
-        run: unzip -o 2jzGte_x_Prowin.zip
+        run: |
+          unzip -o "2jzGte_x_Prowin_v5.zip"
+          if [ -d "2jzGte_x_Prowin_v5" ]; then
+            cp -rn 2jzGte_x_Prowin_v5/. . || true
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
