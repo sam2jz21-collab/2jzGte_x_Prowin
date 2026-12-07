@@ -1,0 +1,7 @@
+{
+  "name": "2jzGte_x_Prowin",
+  "description": "Fast crimson-on-black Gemini Live voice and text engineering console.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
